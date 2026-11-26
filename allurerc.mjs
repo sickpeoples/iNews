@@ -1,6 +1,4 @@
-import { defineConfig } from 'allure';
-
-export default defineConfig({
+export default ({
   name: 'iNews QA Experiment',
   output: './allure-report',
   historyPath: './allure-history/history.jsonl',

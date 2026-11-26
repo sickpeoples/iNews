@@ -11,4 +11,4 @@ docker compose run --rm -e PORTAL=Sindonews -e ENV=staging -e PROJECT=Android qa
 Semua device (Desktop Chrome, Android, iPhone) sekaligus pada satu portal:
 
 Bash
-docker compose run --rm -e PORTAL=Okezone -e ENV=production -e PROJECT=all -e TAG=@smoke qa
+docker compose run --rm -e TAG=@smoke -e PORTAL=iNews -e ENV=production -e PROJECT="iNews Android" qa

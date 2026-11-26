@@ -54,22 +54,22 @@ export default defineConfig({
     projects: [
         {
             name: 'iNews Desktop',
-            testMatch: 'Tests/iNews/Desktop/*.spec.js',
+            testMatch: '/iNews/Desktop/*.spec.js',
             use: { ...devices['Desktop Chrome'], channel: 'chromium' }
         },
                 {
             name: 'iNews Android',
-            testMatch: 'Tests/iNews/Mobile/*.spec.js',
+            testMatch: '/iNews/Mobile/*.spec.js',
             use: { ...devices['Pixel 5'] }
         },
         {
             name: 'iNews iPhone',
-            testMatch: 'Tests/iNews/Mobile/*.spec.js',
+            testMatch: '/iNews/Mobile/*.spec.js',
             use: { ...devices['iPhone 12'] }
         },
         {
             name: 'SindoNews Desktop',
-            testMatch: 'Tests/Sindonews/Desktop/*.spec.js',
+            testMatch: '/Sindonews/Desktop/*.spec.js',
             use: { ...devices['Desktop Chrome'], channel: 'chromium' }
         },
     ]

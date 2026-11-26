@@ -16,7 +16,7 @@ find allure-results -mindepth 1 -delete || exit 1
 echo "2. Menjalankan Playwright..."
 
 npx playwright test \
-  --project="Desktop Chrome" \
+  --project="${PROJECT:-iNews Desktop}" \
   --grep="${TAG:-@smoke}" \
   --workers=1
 
