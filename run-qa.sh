@@ -36,7 +36,7 @@ find allure-report -mindepth 1 -delete || exit 1
 echo "4. Generate Allure Report..."
 
 npx allure generate allure-results \
-  --config allurerc.experiment.mjs
+  --config allurerc.mjs
 
 REPORT_STATUS=$?
 
@@ -49,11 +49,11 @@ echo "Allure Report berhasil dibuat."
 
 # 6 Push Allure-Archive
 
-echo "5. Mengarsipkan Allure Report"
+#echo "5. Mengarsipkan Allure Report"
 
-sh ./archive-report.sh || exit 1
+#sh ./archive-report.sh || exit 1
 
-echo "Archive Allure Report selesai."
+#echo "Archive Allure Report selesai."
 
 # Tetap laporkan status asli Playwright
 exit "$TEST_STATUS"

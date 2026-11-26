@@ -1,16 +1,35 @@
 import { defineConfig, devices } from '@playwright/test';
 
+const PORTAL = process.env.PORTAL || 'iNews';
 const ENV = process.env.ENV || 'production';
 
-const environments = {
-    staging: 'https://beta.inews.co.id',
-    production: 'https://www.inews.id'
+const portalEnvironments = {
+    iNews: {
+        staging: 'https://beta.inews.co.id',
+        production: 'https://www.inews.id'
+    },
+    Sindonews: {
+        staging: '/',
+        production: 'https://www.sindonews.com'
+    },
+    Okezone: {
+        staging: '/',
+        production: 'https://www.okezone.com'
+    },
+    IDXChannel: {
+        staging: '/',
+        production: 'https://www.idxchannel.com'
+    }
 };
 
-const BASE_URL = environments[ENV];
+const BASE_URL = portalEnvironments[PORTAL]?.[ENV];
+
+if (!BASE_URL) {
+    throw new Error(`PORTAL="${PORTAL}" dan ENV="${ENV}" tidak ditemukan.`);
+}
 
 export default defineConfig({
-    testDir: './Tests',
+    testDir: `./Tests/`,
 
     timeout: 120000,
     workers: process.env.CI ? 1 : undefined,
@@ -34,19 +53,24 @@ export default defineConfig({
 
     projects: [
         {
-            name: 'Desktop Chrome',
-            testMatch: '**/Desktop/**/*.spec.js',
+            name: 'iNews Desktop',
+            testMatch: 'Tests/iNews/Desktop/*.spec.js',
             use: { ...devices['Desktop Chrome'], channel: 'chromium' }
         },
-        {
-            name: 'Android',
-            testMatch: '**/Mobile/**/*.spec.js',
+                {
+            name: 'iNews Android',
+            testMatch: 'Tests/iNews/Mobile/*.spec.js',
             use: { ...devices['Pixel 5'] }
         },
         {
-            name: 'iPhone',
-            testMatch: '**/Mobile/**/*.spec.js',
+            name: 'iNews iPhone',
+            testMatch: 'Tests/iNews/Mobile/*.spec.js',
             use: { ...devices['iPhone 12'] }
-        }
+        },
+        {
+            name: 'SindoNews Desktop',
+            testMatch: 'Tests/Sindonews/Desktop/*.spec.js',
+            use: { ...devices['Desktop Chrome'], channel: 'chromium' }
+        },
     ]
 });

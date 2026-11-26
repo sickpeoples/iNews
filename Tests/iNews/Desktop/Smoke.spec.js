@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
-import { iNews } from '../../Pages/Desktop/iNews.js';
-import { Artikel } from '../../Pages/Desktop/artikel.js';
+import { iNews } from '../../../Pages/iNews/Desktop/iNews.js';
+import { Artikel } from '../../../Pages/iNews/Desktop/artikel.js';
 
 test('Homepage menampilkan elemen utama @smoke @home', async ({ page }) => {
   const site = new iNews(page);

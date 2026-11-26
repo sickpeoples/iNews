@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
-import { iNews } from '../../Pages/Desktop/iNews.js';
-import { Artikel } from '../../Pages/Desktop/artikel.js';
+import { iNews } from '../../../Pages/iNews/Desktop/iNews.js';
+import { Artikel } from '../../../Pages/iNews/Desktop/artikel.js';
 import * as allure from 'allure-js-commons';
 import { Severity } from 'allure-js-commons';
 

@@ -29,6 +29,15 @@ async siapkanJaringan() {
         'izooto.com',
         'google_vignette',
         'cm.g.doubleclick.net',
+        'securepubads.g.doubleclick.net',
+        'pagead2.googlesyndication.com',
+        'googleadservices',
+        'fundingchoicesmessages.google.com',
+        'scripts.jixie.media',
+        'prebid.jixie.io',
+        'traid.jixie.io',
+        'hb.jixie.io',
+        'cdn.izooto.com'
     ];
 
     await this.page.route('**/*', async route => {

@@ -1,8 +1,8 @@
 import { test, expect } from "@playwright/test";
-import { induk } from '../../Pages/Mobile/induk.js';
+import { induk } from '../../../Pages/iNews/Mobile/induk.js';
+import { Artikel } from "../../../Pages/iNews/Mobile/artikel.js";
 import * as allure from 'allure-js-commons';
 import { Severity } from 'allure-js-commons';
-import { Artikel } from "../../Pages/Mobile/artikel.js";
 
 test('Fungsi Search', async ({ page }) => {
     const locator = new induk(page);
