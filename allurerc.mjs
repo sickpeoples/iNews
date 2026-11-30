@@ -1,5 +1,5 @@
 export default ({
-  name: 'iNews QA Experiment',
+  name: 'Portal Automation',
   output: './allure-report',
   historyPath: './allure-history/history.jsonl',
   appendHistory: true,
@@ -7,7 +7,7 @@ export default ({
   plugins: {
     allure2: {
       options: {
-        reportName: 'iNews QA — Classic Experiment',
+        reportName: 'Portal Automation',
         reportLanguage: 'en',
         singleFile: false,
       },

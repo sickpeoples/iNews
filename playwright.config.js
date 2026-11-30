@@ -1,35 +1,9 @@
-import { defineConfig, devices } from '@playwright/test';
-
-const PORTAL = process.env.PORTAL || 'iNews';
-const ENV = process.env.ENV || 'production';
-
-const portalEnvironments = {
-    iNews: {
-        staging: 'https://beta.inews.co.id',
-        production: 'https://www.inews.id'
-    },
-    Sindonews: {
-        staging: '/',
-        production: 'https://www.sindonews.com'
-    },
-    Okezone: {
-        staging: '/',
-        production: 'https://www.okezone.com'
-    },
-    IDXChannel: {
-        staging: '/',
-        production: 'https://www.idxchannel.com'
-    }
-};
-
-const BASE_URL = portalEnvironments[PORTAL]?.[ENV];
-
-if (!BASE_URL) {
-    throw new Error(`PORTAL="${PORTAL}" dan ENV="${ENV}" tidak ditemukan.`);
-}
+// playwright.config.js
+import { defineConfig } from '@playwright/test';
+import projects from './projects/index.js';
 
 export default defineConfig({
-    testDir: `./Tests/`,
+    testDir: './Tests/',
 
     timeout: 120000,
     workers: process.env.CI ? 1 : undefined,
@@ -46,31 +20,9 @@ export default defineConfig({
     ],
 
     use: {
-        baseURL: BASE_URL,
         screenshot: 'only-on-failure',
         trace: 'retain-on-failure'
     },
 
-    projects: [
-        {
-            name: 'iNews Desktop',
-            testMatch: '/iNews/Desktop/*.spec.js',
-            use: { ...devices['Desktop Chrome'], channel: 'chromium' }
-        },
-                {
-            name: 'iNews Android',
-            testMatch: '/iNews/Mobile/*.spec.js',
-            use: { ...devices['Pixel 5'] }
-        },
-        {
-            name: 'iNews iPhone',
-            testMatch: '/iNews/Mobile/*.spec.js',
-            use: { ...devices['iPhone 12'] }
-        },
-        {
-            name: 'SindoNews Desktop',
-            testMatch: '/Sindonews/Desktop/*.spec.js',
-            use: { ...devices['Desktop Chrome'], channel: 'chromium' }
-        },
-    ]
+    projects
 });
