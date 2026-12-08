@@ -6,3 +6,7 @@ export default [
     ...inewsProjects,
     ...sindonewsProjects,
 ];
+
+
+// Staging IDX
+// https://beta.idxchannel.tv/

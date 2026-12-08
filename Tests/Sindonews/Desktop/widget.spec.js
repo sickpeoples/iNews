@@ -8,21 +8,21 @@ test('Verify Widget', async ({page}) => {
     await locator.siapkanJaringan();
     await locator.bukaHalaman();
 
-    await expect(locator.Scope).toBeVisible();
-    await expect(locator.LiveStream).toBeVisible();
-    await expect(locator.Trending).toBeVisible();
-    await expect(locator.Seasonal).toBeVisible();
-    await expect(locator.Terpopuler).toBeVisible();
-    await expect(locator.Berita).toBeVisible();
-    await expect(locator.CeritaPagi).toBeVisible();
-    await expect(locator.Suplemen).toBeVisible();
-    await expect(locator.RedCarpet).toBeVisible();
-    await expect(locator.HiLite).toBeVisible();
-    await expect(locator.SpesialBola).toBeVisible();
-    await expect(locator.Opini).toBeVisible();
-    await expect(locator.Infografis).toBeVisible();
-    await expect(locator.Video).toBeVisible();
-    await expect(locator.Foto.first()).toBeVisible();
+    await expect.soft(locator.Scope).toBeVisible();
+    await expect.soft(locator.LiveStream).toBeVisible();
+    await expect.soft(locator.Trending).toBeVisible();
+    await expect.soft(locator.Seasonal).toBeVisible();
+    await expect.soft(locator.Terpopuler).toBeVisible();
+    await expect.soft(locator.Berita).toBeVisible();
+    await expect.soft(locator.CeritaPagi).toBeVisible();
+    await expect.soft(locator.Suplemen).toBeVisible();
+    await expect.soft(locator.RedCarpet).toBeVisible();
+    await expect.soft(locator.HiLite).toBeVisible();
+    await expect.soft(locator.SpesialBola).toBeVisible();
+    await expect.soft(locator.Opini).toBeVisible();
+    await expect.soft(locator.Infografis).toBeVisible();
+    await expect.soft(locator.Video).toBeVisible();
+    await expect.soft(locator.Foto.first()).toBeVisible();
 });
 
 test('Scope', async ({ page }) => {

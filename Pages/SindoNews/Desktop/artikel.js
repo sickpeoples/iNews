@@ -1,5 +1,3 @@
-import { text } from "node:stream/consumers";
-
 export class Artikel{
     constructor(page){
     //Header
@@ -79,7 +77,7 @@ export class Artikel{
         
         //Paragraf
         this.Paragraf = page.locator('#detail-desc');
-        this.LinkParagraf = page.locator('#detail-desc > a');
+        this.LinkParagraf = page.locator('#detail-desc a:not(strong > a)');
         this.DetailDesc = page.locator('#detail-desc');
         
         this.BacaJugaCross = this.DetailDesc.locator('#crossportal .bacanews-box.news-cross-portal .bacanews-pict a');

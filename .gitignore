@@ -7,5 +7,9 @@ allure-history/
 allure-report/
 allure-history/
 allure-archive/
-Tests/Desktop/DetailArtikel.spec.js-snapshots/
-Tests/Desktop/wpinews.spec.js-snapshots/
+Tests/iNews/Desktop/DetailArtikel.spec.js-snapshots/
+Tests/iNews/Desktop/wpinews.spec.js-snapshots/
+Tests/Sindonews/Desktop/detailartikel.spec.js-snapshots/
+Tests/Sindonews/Desktop/wpsindo.spec.js-snapshots/
+Tests/Sindonews/Mobile/detailartikel.spec.js-snapshots/
+Tests/Sindonews/Mobile/wpsindo.spec.js-snapshots/

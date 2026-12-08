@@ -19,7 +19,7 @@ export class induk extends BasePage {
         this.LoadMore = page.locator('.btn-more');
 
         //BreadCrumb
-        this.BreadCrumb = page.locator('.breadcrumb.mt16 ul li a.active')
+        this.BreadCrumb = page.locator('.breadcrumb ul li a.active')
 
         //Search
         this.Search = page.locator('.txt-search-head');
