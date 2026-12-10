@@ -237,6 +237,8 @@ test(`Verify Tags`, async ({ page }) => {
     const thumbnailH = artikel.fotoH;
         
     await headline.locator(thumbnailH).first().click({ waitUntil: 'domcontentloaded' });
+
+    const linkawal = page.url();
     
     const tags = page.locator(artikel.Tag);
     await expect(tags.first()).toBeVisible();
@@ -253,7 +255,7 @@ test(`Verify Tags`, async ({ page }) => {
 
         await expect(page).toHaveURL(linktag);
 
-        await page.goBack();
+        await page.goto(linkawal);
     };
 });
 

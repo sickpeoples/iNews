@@ -22,7 +22,7 @@ test('Welcome Page @smoke', async({ page }) => {
     await expect(locator.daerah).toBeVisible();
     await expect(locator.bola).toBeVisible();
     await expect(locator.latest).toBeVisible();
-    await expect(locator.popular.nth(1)).toBeVisible();
+    await expect(locator.popular).toBeVisible();
     await expect(locator.spesial.nth(1)).toBeVisible();
     await expect(locator.editor.nth(1)).toBeVisible();
     await expect(locator.video).toBeVisible();

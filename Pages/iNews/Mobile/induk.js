@@ -33,7 +33,7 @@ export class induk extends BasePage {
         this.popular = page.locator('.article-wp').filter({ hasText: 'Popular News' }).nth(1);
         this.photo = page.locator('.photo-cont').filter({ hasText: `photo` });
         this.infographic = page.locator('.photo-cont').filter({ hasText: `infographic` });
-        this.network = page.locator('.inews-network-cont a');
+        this.network = page.locator('.inews-network-cont a').nth(0);
 
         //iframe spesial bola
         this.DetailSB = page.frameLocator('#iframeList');

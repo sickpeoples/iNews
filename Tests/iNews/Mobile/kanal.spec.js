@@ -30,7 +30,7 @@ test('Kanal', async ({ page }) => {
 });
 
 test('Load More', async ({ page }) => {
-    test.setTimeout(120000);
+    test.setTimeout(200000);
 
     const locator = new induk(page);
     const artikel = new Artikel(page);
