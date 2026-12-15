@@ -64,11 +64,22 @@ async siapkanJaringan() {
             await route.continue();
         }
     });
-}
+    }
+    
     async bukaHalaman() {
     await this.page.goto('/', {
         waitUntil: 'domcontentloaded',
         timeout: 60000
         });
+    }
+    
+    getSystemDate() {
+        const now = new Date();
+        now.setHours(0, 0, 0, 0);
+        return now;
+    }
+
+    getSystemDateTime() {
+        return new Date();
     }
 }
