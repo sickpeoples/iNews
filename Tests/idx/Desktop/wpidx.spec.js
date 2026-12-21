@@ -20,14 +20,14 @@ test('Welcome Page', async ({ page }) => {
     const BeritaTerbaru = locator.BeritaTerbaru.first();
     const Breaking = locator.BreakingNews;
 
-    await expect(sosmed).toBeVisible();
-    await expect(app).toBeVisible();
-    await expect(search).toBeVisible();
-    await expect(login).toBeVisible();
-    await expect(logo).toBeVisible();
-    await expect(Headline).toBeVisible();
-    await expect(BeritaTerbaru).toBeVisible();
-    await expect(Breaking).toBeVisible();
+    await expect.soft(sosmed).toBeVisible();
+    await expect.soft(app).toBeVisible();
+    await expect.soft(search).toBeVisible();
+    await expect.soft(login).toBeVisible();
+    await expect.soft(logo).toBeVisible();
+    await expect.soft(Headline).toBeVisible();
+    await expect.soft(BeritaTerbaru).toBeVisible();
+    await expect.soft(Breaking).toBeVisible();
 
     await gateway.hover();
     await expect(locator.ListHeaderApp.first()).toBeVisible();    

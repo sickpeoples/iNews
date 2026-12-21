@@ -6,6 +6,10 @@ export class Artikel {
         //Kanal
         this.ThumbnailKanal = '.mh-img .headline-kanal img';
         this.JudulKanal = '.mh-img .mh-title-wrap a.headline-kanal';
+
+        this.ArtikelSearch = page.locator('.bt-con');
+        this.ThumbnailSearch = '.thumbnail-tab--md-image.cardImg img';
+        this.JudulSearch = '.list-berita-baru a';
         
         //Detail Artikel
         this.DetailJudul = page.locator('.article--title.mb-20 h1');
@@ -15,6 +19,28 @@ export class Artikel {
         this.LinkParagraf = this.Paragraf.locator('a');
 
         this.Share = page.locator('.social-media-box');
+        this.ShareFB = this.Share.locator('div[onclick="sharelinkfacebook()"]');
+        this.ShareWA = this.Share.locator('div[onclick="sharelinkwhatsapp()"]');
+        this.ShareX = this.Share.locator('div[onclick="sharelinktwitter()"]');
+        this.ShareLine = this.Share.locator('div[onclick="sharelinkline()"]');
+
+        this.Pagination = page.locator('.paging a');
+
+        this.BacaJuga = page.locator('.baca-juga-new');
+        this.ThumbnailBaca = 'div img';
+        this.JudulBaca = 'div a';
+
+        this.Tags = page.locator('.article--tags .article--tags-link .century-bold-16.mb-10');
+
+        this.BeritaTerkait = page.locator('.thumbnail-tab--md').first();
+        this.ListBT = this.BeritaTerkait.locator('.thumbnail-tab--md-row');
+        this.ThumbnailBT = '.thumbnail-tab--md-image img';
+        this.JudulBT = '.text-menubar';
+
+        this.BeritaLainnya = page.locator('.thumbnail-tab--md').nth(1);
+        this.ListBL = this.BeritaLainnya.locator('.thumbnail-tab--md-row');
+        this.ThumbnailBL = '.thumbnail-tab--md-image img';
+        this.JudulBL = '.text-menubar';
     }
 
     async AmbilLink(locator) {
@@ -41,14 +67,20 @@ export class Artikel {
         return linkthumbnail.split('/').pop().split('?')[0].split('.')[0].trim().toLowerCase();
     };
 
-    async namaThumbnailDatasrc(indukLocator, foto, index) {
+    async namaThumbnailsrc(indukLocator, foto, index) {
         const locator = this.locatorThumbnailDinamic(indukLocator, foto, index);
-        const linkthumbnail = await locator.getAttribute('data-src');
+        const linkthumbnail = await locator.getAttribute('src');
         return linkthumbnail.split('/').pop().split('?')[0].split('.')[0].trim().toLowerCase();
     };
 
     async namaDetailThumbnail() {
         const src = await this.DetailThumbnail.getAttribute('data-src');
         return src.split('/').pop().split('?')[0].split('.')[0].trim().toLowerCase();
+    };
+
+    locatorHalaman(nomor) {
+        return this.Pagination.filter({
+        hasText: new RegExp(`^${nomor}$`)
+        });
     };
 }

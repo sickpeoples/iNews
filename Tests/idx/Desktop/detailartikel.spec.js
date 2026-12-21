@@ -64,10 +64,7 @@ test('Verify Share', async ({ page }) => {
     await Judul.click();
 
     await expect(artikel.Share).toBeVisible();
-
-    await page.waitForFunction(() => Boolean(window.__sharethis__));
     await artikel.Share.scrollIntoViewIfNeeded();
-    await expect(artikel.ShareWA).toHaveAttribute('data-url', /.+/);
 
     const urlArtikel = page.url();
     const pathArtikel = new URL(urlArtikel).pathname;
@@ -114,7 +111,8 @@ test('Verify Share', async ({ page }) => {
             window.__capturedShareUrls = [];
         });
 
-        await sosmed.btn.locator('.social-share').click();
+        // Langsung klik elemen div[onclick="..."] tanpa .locator('.social-share')
+        await sosmed.btn.click();
 
         await expect.poll(async () => {
             return await page.evaluate(() => window.__capturedShareUrls[0] || '');
@@ -132,4 +130,153 @@ test('Verify Share', async ({ page }) => {
 
         expect.soft(urlDecoded).toContain(pathArtikel);
     };
+});
+
+test('Pagination', async ({ page }) => {
+    const locator = new induk(page);
+    const artikel = new Artikel(page);
+
+    await locator.siapkanJaringan();
+    await locator.bukaHalaman();
+
+    const Headline = artikel.Headline;
+    const Judul = Headline.locator(artikel.JudulKanal).first();
+
+    await Judul.click();
+
+    const jumlahPagination = await artikel.Pagination.count();
+    
+        const urlHalamanSatu = page.url();
+
+        // Ambil tombol halaman 2
+        const tombolHalamanDua = artikel.locatorHalaman(2);
+
+        await expect(tombolHalamanDua).toBeVisible();
+        await expect(tombolHalamanDua).toBeEnabled();
+
+        // Klik halaman 2
+        await tombolHalamanDua.click();
+        await page.waitForLoadState('domcontentloaded');
+
+        // Validasi navigasi
+        await expect(page).not.toHaveURL(urlHalamanSatu);
+
+        console.log(`Halaman 1: ${urlHalamanSatu}`);
+        console.log(`Halaman 2: ${page.url()}`);
+        console.log('Pagination mobile berhasil');
+});
+
+test('Baca Juga', async ({ page }) => {
+    const locator = new induk(page);
+    const artikel = new Artikel(page);
+
+    await locator.siapkanJaringan();
+    await locator.bukaHalaman();
+
+    const Headline = artikel.Headline;
+    const Judul = Headline.locator(artikel.JudulKanal).first();
+
+    await Judul.click();
+
+    const BacaJuga = artikel.BacaJuga;
+    await expect(BacaJuga.first()).toBeVisible();
+    const NamaJudul = await artikel.namaJudulDinamic(BacaJuga, artikel.JudulBaca, 0);
+    const JudulBaca = BacaJuga.locator(artikel.JudulBaca).first();
+    const NamaThumbnail = await artikel.namaThumbnailsrc(BacaJuga, artikel.ThumbnailBaca, 0);
+
+    console.log(`Nama Judul : ${NamaJudul} dan Nama Thumbnail ${NamaThumbnail}`);
+
+    await JudulBaca.click();
+
+    const DetailThumbnail = await artikel.namaDetailThumbnail();
+
+    await expect(artikel.DetailJudul).toHaveText(NamaJudul);
+    await expect(DetailThumbnail).toEqual(NamaThumbnail);
+});
+
+test('Verify Tags', async ({ page }) => {
+    const locator = new induk(page);
+    const artikel = new Artikel(page);
+
+    await locator.siapkanJaringan();
+    await locator.bukaHalaman();
+
+    const Headline = artikel.Headline;
+    const Judul = Headline.locator(artikel.JudulKanal).first();
+
+    await Judul.click();
+
+    const linkartikel = page.url();
+
+    const tags = artikel.Tags;
+    await expect(tags.first()).toBeVisible();
+
+    const totaltags = await tags.count();
+    console.log(`Jumlah ${totaltags}`);
+    
+    for(let i = 0; i < totaltags; i++){
+
+        const linktags = await artikel.AmbilLink(tags.nth(i));
+        await tags.nth(i).click();
+
+        await expect(page).toHaveURL(linktags);
+
+        await page.goto(linkartikel);
+    }
+});
+
+test('Berita Terkait', async ({ page }) => {
+    const locator = new induk(page);
+    const artikel = new Artikel(page);
+
+    await locator.siapkanJaringan();
+    await locator.bukaHalaman();
+
+    const Headline = artikel.Headline;
+    const Judul = Headline.locator(artikel.JudulKanal).first();
+
+    await Judul.click();
+    const listartikel = artikel.ListBT;
+    await expect(listartikel.first()).toBeVisible();
+
+    const JudulBT = await artikel.namaJudulDinamic(listartikel, artikel.JudulBT, 0);
+    const NamaThumbnail = await artikel.namaThumbnailDinamic(listartikel, artikel.ThumbnailBT, 0);
+    const ThumbnailBT = await listartikel.locator(artikel.ThumbnailBT).first();
+
+    console.log(`Judul : ${JudulBT} dan Thumbnail : ${NamaThumbnail}`);
+
+    await ThumbnailBT.click();
+
+    const detailthumbnail = await artikel.namaDetailThumbnail();
+
+    await expect(artikel.DetailJudul).toHaveText(JudulBT);
+    await expect(detailthumbnail).toEqual(NamaThumbnail);
+});
+
+test('Berita Lainnya', async ({ page }) => {
+    const locator = new induk(page);
+    const artikel = new Artikel(page);
+
+    await locator.siapkanJaringan();
+    await locator.bukaHalaman();
+
+    const Headline = artikel.Headline;
+    const Judul = Headline.locator(artikel.JudulKanal).first();
+
+    await Judul.click();
+    const listartikel = artikel.ListBL;
+    await expect(listartikel.first()).toBeVisible();
+
+    const JudulBL = await artikel.namaJudulDinamic(listartikel, artikel.JudulBL, 0);
+    const NamaThumbnail = await artikel.namaThumbnailDinamic(listartikel, artikel.ThumbnailBL, 0);
+    const ThumbnailBL = await listartikel.locator(artikel.ThumbnailBL).first();
+
+    console.log(`Judul : ${JudulBL} dan Thumbnail : ${NamaThumbnail}`);
+
+    await ThumbnailBL.click();
+
+    const detailthumbnail = await artikel.namaDetailThumbnail();
+
+    await expect(artikel.DetailJudul).toHaveText(JudulBL);
+    await expect(detailthumbnail).toEqual(NamaThumbnail);
 });

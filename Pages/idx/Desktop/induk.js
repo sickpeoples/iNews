@@ -29,14 +29,22 @@ export class induk extends BasePage {
             this.Kanal = page.locator('.menus');
             this.ListKanal = this.Kanal.locator('li a.text-menubar');
             this.JudulKanal = page.locator('.title-berita');
-            this.HeadlineKanal = page.locator('.main-headline')
+            this.HeadlineKanal = page.locator('.main-headline')            
+        
+        //Body
+            //Widget
+            //Running Text
+            this.Running = page.locator('.running-text');
 
-            //Time Market
+            //Market
+            this.Market = page.locator('.market-watch').nth(1);
             this.TimeMarket = page.locator('.time-market');
             this.MarketTime = this.TimeMarket.locator('div').nth(0);
             this.MarketDate = this.TimeMarket.locator('div').nth(1);
-        
-        //Body
+
+            //Populer & Berita Utama
+            this.PBU = page.locator('.v-tabs');
+
             //Breaking News
             this.BreakingNews = page.locator('.breaking-news.mb-15');
 
@@ -44,7 +52,25 @@ export class induk extends BasePage {
             this.Headline = page.locator('.main-headline-wrap');
 
             //Berita Terbaru
-            this.BeritaTerbaru = page.locator('.container-news .bt-con')
+            this.BeritaTerbaru = page.locator('.container-news .bt-con');
+
+            //Ecotainment
+            this.Ecotainment = page.locator('.slider-instance-wrapper');
+
+            //Special Program
+            this.Special = page.locator('.berita-baru.mb-30');
+
+            //Inspirator
+            this.Inspirator = page.locator('.mt-40.mb-40').first();
+
+            //Pilihan Editor
+            this.Editor = page.locator('.mt-40.mb-40').nth(1);
+
+            //Market News
+            this.MarketNews = page.locator('.container-news').nth(1);
+
+            //Foto
+            this.Foto = page.locator('.kanal-foto');
 
         //Footer
             //App Gateway
