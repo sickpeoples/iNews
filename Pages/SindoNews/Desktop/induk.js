@@ -48,7 +48,7 @@ export class induk extends BasePage {
         this.SelengkapnyaBreak = this.BreakingNews.locator('.btn-more-breaking');
 
         //Berita Terkini
-        this.Berita = page.locator('.row-content .left .warp-list-article.list').first();
+        this.Berita = page.locator('.row-content .left .warp-list-article.list');
         this.ArtikelBT = this.Berita.locator('.list-article.latest-event');
 
         //Seasonal

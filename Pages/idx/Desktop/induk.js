@@ -38,12 +38,17 @@ export class induk extends BasePage {
 
             //Market
             this.Market = page.locator('.market-watch').nth(1);
+            this.PagiKanan = this.Market.locator('.market-button').nth(1);
+            this.ListMarket = this.Market.locator('.swiper-slide');
             this.TimeMarket = page.locator('.time-market');
             this.MarketTime = this.TimeMarket.locator('div').nth(0);
             this.MarketDate = this.TimeMarket.locator('div').nth(1);
+            this.DetailStock = page.locator('.pb-60');
 
             //Populer & Berita Utama
             this.PBU = page.locator('.v-tabs');
+            this.BeritaUtama = this.PBU.locator('#BeritaUtama');
+            this.KlikBeritaUtama = this.PBU.locator('.tablinks').nth(1);
 
             //Breaking News
             this.BreakingNews = page.locator('.breaking-news.mb-15');
@@ -56,9 +61,11 @@ export class induk extends BasePage {
 
             //Ecotainment
             this.Ecotainment = page.locator('.slider-instance-wrapper');
+            this.CekEco = this.Ecotainment.locator('.swiper-container--headline .swiper-wrapper');
 
             //Special Program
             this.Special = page.locator('.berita-baru.mb-30');
+            this.Video = page.locator('.vidcont');
 
             //Inspirator
             this.Inspirator = page.locator('.mt-40.mb-40').first();
@@ -88,6 +95,10 @@ export class induk extends BasePage {
             //Logo
             this.FooterLogo = page.locator('.footer--menu-right');
             this.ListLogo = this.FooterLogo.locator('.footer--menu-logo');
+    }
+
+    async CekStyle(locator){
+        return locator.getAttribute('Style');
     }
 
     async AmbilLink(locator) {

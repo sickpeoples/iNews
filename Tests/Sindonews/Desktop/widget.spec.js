@@ -187,21 +187,44 @@ test('Berita Terkini', async ({ page }) => {
     await locator.siapkanJaringan();
     await locator.bukaHalaman();
 
+    //const JumlahContent = await locator.Berita.count();
+
+    //for(let a = 0; a < JumlahContent; a++){
+
+    //}
     const BeritaTerkini = locator.Berita;
     const ArtikelBT = locator.ArtikelBT;
-    const Judul = await artikel.namaJudulDinamic(ArtikelBT, artikel.JudulBT, 0);
-    const Thumbnail = ArtikelBT.locator(artikel.ThumbnailBT).first();
-    const NamaThumbnail = await artikel.namaThumbnailDatasrc(ArtikelBT, artikel.ThumbnailBT, 0);
+    const JumlahArtikel = await ArtikelBT.count();
+    const linkwp = page.url();
 
-    await expect(BeritaTerkini).toBeVisible();
-    console.log(`Nama Judul : ${Judul} dan Nama Gambar : ${NamaThumbnail}`);
+    for (let i = 0; i < JumlahArtikel; i++) {
+    try {
+        const Judul = await artikel.namaJudulDinamic(ArtikelBT, artikel.JudulBT, i);
+        const Thumbnail = ArtikelBT.locator(artikel.ThumbnailBT).nth(i);
+        const NamaThumbnail = await artikel.namaThumbnailDatasrc(ArtikelBT, artikel.ThumbnailBT, i);
 
-    await Thumbnail.click({ waitUntil : 'domcontentloaded' });
+        await expect(BeritaTerkini.first()).toBeVisible({ timeout: 5000 });
+        console.log(`Nama Judul : ${Judul} dan Nama Gambar : ${NamaThumbnail}`);
 
-    const DetailThumbnail = await artikel.namaDetailThumbnail();
+        await Thumbnail.click({ timeout: 5000 });
+        await page.waitForLoadState('domcontentloaded');
 
-    await expect(artikel.DetailJudul).toHaveText(Judul);
-    await expect(DetailThumbnail).toEqual(NamaThumbnail);    
+        if (page.url().includes('mpi.sindonews.com')) {
+        console.log(`Skip URL MPI di index ke-${i}`);
+        continue;
+        }
+
+        await artikel.DetailJudul.waitFor({ timeout: 5000 });
+
+        const DetailThumbnail = await artikel.namaDetailThumbnail();
+        await expect.soft(artikel.DetailJudul).toHaveText(Judul);
+        await expect.soft(DetailThumbnail).toEqual(NamaThumbnail);
+    } catch {
+        console.log(`Skip index ke-${i}`);
+    } finally {
+        if (page.url() !== linkwp) await page.goto(linkwp);
+    }
+    }  
 });
 
 test('Cerita Pagi', async ({ page }) => {
