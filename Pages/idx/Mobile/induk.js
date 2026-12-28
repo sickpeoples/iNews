@@ -10,8 +10,12 @@ export class induk extends BasePage {
     this.HeaderDownload = page.locator('.downloadapps');
 
     //Body
-    this.MarketLastUpdated = page.locator('div.sub-1').filter({ hasText: 'Last updated' });
-    this.RunningMarket = page.locator('.hidden-overflow:has(.running-text):visible').first();
+        //Market
+        this.MarketLastUpdated = page.locator('div.sub-1').filter({ hasText: 'Last updated' });
+        this.RunningMarket = page.locator('.hidden-overflow:has(.running-text):visible').first();
+
+        //Headline
+        this.Headline = page.locator('.swiper-container.slider-headline');
 
     //Footer
     this.FooterLogo = page.locator('.img-footer');
