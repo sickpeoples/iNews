@@ -8,6 +8,10 @@ export class induk extends BasePage {
     this.HeaderLogo = page.locator('.side-1').first();
     this.HeaderLive = page.locator('.side-2').first();
     this.HeaderDownload = page.locator('.downloadapps');
+    this.Burger = page.locator('.toggle-side');
+        //Search
+        this.Search = page.locator('.search__input');
+        this.HasilSearch = page.locator('.text-blue');
 
     //Body
         //Market
@@ -16,6 +20,9 @@ export class induk extends BasePage {
 
         //Headline
         this.Headline = page.locator('.swiper-container.slider-headline');
+
+        //Berita Terkati
+        this.BeritaTerkait = page.locator('.news.relatenews.mb-30');
 
     //Footer
     this.FooterLogo = page.locator('.img-footer');

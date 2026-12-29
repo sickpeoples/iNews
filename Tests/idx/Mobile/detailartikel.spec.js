@@ -193,3 +193,32 @@ test('Tags', async ({ page }) => {
         await page.goto(linkartikel);
     }
 });
+
+test('Berita Terkait', async ({ page }) => {
+    const locator = new induk(page);
+    const artikel = new Artikel(page);
+
+    await locator.siapkanJaringan();
+    await locator.bukaHalaman();
+
+    const headline = locator.Headline;
+    const listartikel = headline.locator(artikel.ArtikelHeadline);
+    const thumbnail = listartikel.locator(artikel.ThumbnailHeadline);
+
+    await thumbnail.click();
+
+    const beritaterkait = locator.BeritaTerkait;
+    const listartikelbt = beritaterkait.locator(artikel.ListArtikelTerkait);
+    const judul = await artikel.namaJudulDinamic(listartikelbt, artikel.JudulTerkait, 0);
+    const klikartikel = listartikelbt.locator(artikel.JudulTerkait).first();
+    const namathumbnail = await artikel.namaThumbnailsrc(listartikelbt, artikel.ThumbnailTerkait, 0);
+
+    console.log(`Judul : ${judul} dan Thumbnail : ${namathumbnail}`);
+
+    await klikartikel.click();
+
+    const detailthumbnail = await artikel.namaDetailThumbnail();
+
+    await expect(artikel.DetailJudul).toHaveText(judul);
+    await expect(detailthumbnail).toEqual(namathumbnail);
+});
