@@ -5,6 +5,22 @@ export class Artikel {
         this.ThumbnailHeadline = '.img-slider-headline a img';
         this.JudulHeadline = '.content-slider-headline';
 
+        //Berita Terkini
+        this.ListArtikelTerkini = '.content-news';
+        this.ThumbnailTerkini = '.img-content-news a img';
+        this.JudulTerkini = '.text-1 a:not(:empty)';
+
+        //Populer
+        this.Populer = '.content-popular.tabcontent-popular';
+        this.BeritaUtama = '.content-popular.tabcontent-popular.hide';
+        this.ArtikelPBU = '.sub-content';
+        this.JudulPBU = '.title-content';
+
+        //Inspirator
+        this.ListArtikelInspirator = '.content-news';
+        this.ThumbnailInspirator = '.img-content-news a img';
+        this.JudulInspirator = '.text-1';
+
         //Detail Artikel
         this.DetailJudul = page.locator('.big-title');
         this.DetailThumbnail = page.locator('.content img').nth(1);

@@ -13,15 +13,45 @@ export class induk extends BasePage {
         this.Search = page.locator('.search__input');
         this.HasilSearch = page.locator('.text-blue');
 
+    //Kanal
+    this.Kanal = page.locator('.container-menu')
+    this.ListKanal = this.Kanal.locator('ul li a');
+
     //Body
         //Market
         this.MarketLastUpdated = page.locator('div.sub-1').filter({ hasText: 'Last updated' });
         this.RunningMarket = page.locator('.hidden-overflow:has(.running-text):visible').first();
+        this.MarketWatch = page.locator('.first-section.market-watch-mobile');
+
+        //Breaking News
+        this.BreakingNews = page.locator('.container.breaking-news.mb-15');
+
+        //Berita Terkini
+        this.BeritaTerkini = page.locator('.news.mt-30');
 
         //Headline
         this.Headline = page.locator('.swiper-container.slider-headline');
 
-        //Berita Terkati
+        //Popular & Berita Utama
+        this.PBU = page.locator('.popular-news.padding-news');
+        this.BeritaUtama = this.PBU.locator('.btn.white-bg.tablinks-popular');
+
+        //Inspirator
+        this.Inspirator = page.locator('.economic.mt-30');
+
+        //Special Program
+        this.SpecialProgram = page.locator('.special-program.mt-30');
+
+        //Ecotainment
+        this.Ecotainment = page.locator('.ecotainment');
+
+        //Foto
+        this.Foto = page.locator('.gallery-foto');
+
+        //Pilihan Editor
+        this.Editor = page.locator('.news.editor');
+        
+        //Berita Terkait
         this.BeritaTerkait = page.locator('.news.relatenews.mb-30');
 
     //Footer
