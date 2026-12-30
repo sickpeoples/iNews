@@ -21,9 +21,27 @@ export class Artikel {
         this.ThumbnailInspirator = '.img-content-news a img';
         this.JudulInspirator = '.text-1';
 
+        //Special Program
+        this.JudulSpecial = '.content-desc';
+
+        //Ecotainment
+        this.ListArtikelEcotainment = '.swiper-slide.swiper-slide-active';
+        this.ThumbnailEco = '.img-ecotainment-size a img';
+        this.JudulEco = '.text-content-ecotainment';
+
+        //Foto
+        this.JudulFoto = '.title-gallery';
+        this.ThumbnailFoto = '.gallery-picture img';
+
+        //Editor
+        this.ListArtikelEditor = '.content-news';
+        this.ThumbnailEditor = '.img-content-news a img';
+        this.JudulEditor = '.text-1';
+
         //Detail Artikel
         this.DetailJudul = page.locator('.big-title');
         this.DetailThumbnail = page.locator('.content img').nth(1);
+        this.DetailThumbnailFoto = page.locator('.image img').first();
             
             //Paragraf
             this.Paragraf = page.locator('.content p');
@@ -99,7 +117,7 @@ export class Artikel {
     };
     
     async namaDetailThumbnailFoto() {
-        const src = await this.DetailThumbnailFoto.getAttribute('data-src');
+        const src = await this.DetailThumbnailFoto.getAttribute('src');
         return src.split('/').pop().split('?')[0].split('.')[0].trim().toLowerCase();
     };
 }

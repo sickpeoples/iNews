@@ -145,4 +145,81 @@ test('Special Program', async ({ page }) => {
     await locator.bukaHalaman();
 
     const special = locator.SpecialProgram;
+    const judul = special.locator(artikel.JudulSpecial);
+    const namajudul = await artikel.namaJudulDinamic(special, artikel.JudulSpecial, 0);
+
+    await judul.click();
+
+    await expect(artikel.DetailJudul).toHaveText(namajudul);
+});
+
+test('Ecotainment', async ({ page }) => {
+    const locator = new induk(page);
+    const artikel = new Artikel(page);
+
+    await locator.siapkanJaringan();
+    await locator.bukaHalaman();
+
+    const Ecotainment = locator.Ecotainment;
+    await expect(Ecotainment).toBeVisible();
+    await expect(locator.CekEco).toHaveAttribute('style', /transform/);
+
+    // Simpan posisi style awal swiper-wrapper (translate3d)
+    const EcoAwal = await locator.CekStyle(locator.CekEco);
+
+    // Tunggu slide otomatis bergeser ke artikel berikutnya
+    await expect(locator.CekEco).not.toHaveAttribute('style', EcoAwal, { timeout: 7000 });
+
+    // Ambil slide aktif (gunakan .first() agar aman dari error strict mode)
+    const ListEco = Ecotainment.locator(artikel.ListArtikelEcotainment).first();
+    const Judul = await artikel.namaJudulDinamic(ListEco, artikel.JudulEco, 0);
+    const NamaThumbnail = await artikel.namaThumbnailsrc(ListEco, artikel.ThumbnailEco, 0);
+
+    // Klik teks judul yang sudah dibungkus tag <a> agar pasti pindah halaman
+    await ListEco.locator(artikel.JudulEco).click();
+
+    const DetailThumbnail = await artikel.namaDetailThumbnail();
+
+    await expect(artikel.DetailJudul).toHaveText(Judul);
+    await expect(DetailThumbnail).toEqual(NamaThumbnail);
+});
+
+test('Foto @smoke', async ({ page }) => {
+    const locator = new induk(page);
+    const artikel = new Artikel(page);
+
+    await locator.siapkanJaringan();
+    await locator.bukaHalaman();
+    
+    const foto = locator.Foto;
+    const judul = foto.locator(artikel.JudulFoto).first();
+    const namajudul = await artikel.namaJudulDinamic(foto, artikel.JudulFoto, 0);
+    const thumbnail = await artikel.namaThumbnailsrc(foto, artikel.ThumbnailFoto, 0);
+
+    await judul.click();
+
+    const detailthumbnail = await artikel.namaDetailThumbnailFoto();
+    await expect(artikel.DetailJudul).toHaveText(namajudul);
+    await expect(detailthumbnail).toEqual(thumbnail);
+});
+
+test('Editor', async ({ page }) => {
+    const locator = new induk(page);
+    const artikel = new Artikel(page);
+
+    await locator.siapkanJaringan();
+    await locator.bukaHalaman();
+
+    const Editor = locator.Editor;
+    const listartikel = Editor.locator(artikel.ListArtikelEditor);
+    const thumbnail = listartikel.locator(artikel.ThumbnailEditor).first();
+    const judul = await artikel.namaJudulDinamic(listartikel, artikel.JudulEditor, 0);
+    const namathumbnail = await artikel.namaThumbnailsrc(listartikel, artikel.ThumbnailEditor, 0);
+
+    await thumbnail.click();
+
+    const detailthumbnail = await artikel.namaDetailThumbnail();
+
+    await expect(artikel.DetailJudul).toHaveText(judul);
+    await expect(detailthumbnail).toEqual(namathumbnail);
 });

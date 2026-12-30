@@ -44,6 +44,7 @@ export class induk extends BasePage {
 
         //Ecotainment
         this.Ecotainment = page.locator('.ecotainment');
+        this.CekEco = page.locator('.content-ecotainment .swiper-wrapper');
 
         //Foto
         this.Foto = page.locator('.gallery-foto');
@@ -64,6 +65,10 @@ export class induk extends BasePage {
     this.FooterSponsor = page.locator('footer .logo-sponsor');
     }
 
+    async CekStyle(locator){
+        return locator.getAttribute('Style');
+    }
+    
     async getMarketDate() {
     const rawText = (await this.MarketLastUpdated.innerText()).trim();
     const dateMatch = rawText.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
